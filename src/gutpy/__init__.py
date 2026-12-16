@@ -1,40 +1,5 @@
-"""ULTRST-Armada global utilities for Python."""
-
-from __future__ import annotations
-
-import secrets
-import time
-from dataclasses import dataclass
-from typing import Generic, Optional, TypeVar
-
-T = TypeVar("T")
-
-
-class IdGenerator:
-    """Deterministic and random identifier helpers for ULTRST-Armada Python apps."""
-
-    @staticmethod
-    def generate(prefix: str = "id") -> str:
-        ts = int(time.time() * 1000)
-        rand = secrets.token_hex(6)
-        return f"{prefix}_{ts}_{rand}"
-
-
-@dataclass(frozen=True)
-class Result(Generic[T]):
-    """Lightweight typed result container."""
-
-    ok: bool
-    value: Optional[T] = None
-    error: Optional[str] = None
-
-    @classmethod
-    def success(cls, value: T) -> "Result[T]":
-        return cls(ok=True, value=value)
-
-    @classmethod
-    def failure(cls, error: str) -> "Result[T]":
-        return cls(ok=False, error=error)
-
-
-__all__ = ["IdGenerator", "Result"]
+from .json_concepts import is_json_value, parse_json, stringify_json, try_parse_json
+from .string_concepts import camel_case, capitalize, ends_with_any, is_blank, is_email, is_non_blank, kebab_case, slugify, snake_case, starts_with_any, truncate, truncate_words
+from .collection_concepts import chunk, clamp, compact, flatten, has_own, in_range, is_finite_number, is_plain_object, last, omit, pick, round_to, total_sum, unique
+from .url_concepts import encode_safe_path_segments, get_query_param, is_url, join_url, normalize_storage_path, resolve_trusted_api_url, set_query_param
+from .core_contracts import ApiDefinition, BackoffPolicy, CapabilityContract, GutError, InvocationContract, MemoryStorage, ModelRegistry, SemanticInputCache, Semver, define_api, generate_id
